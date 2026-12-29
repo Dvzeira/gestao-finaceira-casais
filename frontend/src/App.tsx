@@ -6,12 +6,8 @@ import { ProtectedRoute } from '@/components/shared/protected-route';
 import { AppLayout } from '@/components/shared/app-layout';
 import { LoginPage } from '@/routes/login-page';
 import { RegisterPage } from '@/routes/register-page';
-import { DashboardPage } from '@/routes/dashboard-page';
-import { IncomesPage } from '@/routes/incomes-page';
-import { ExpensesPage } from '@/routes/expenses-page';
 import { GoalsPage } from '@/routes/goals-page';
 import { GoalDetailPage } from '@/routes/goal-detail-page';
-import { ReportsPage } from '@/routes/reports-page';
 
 const queryClient = new QueryClient();
 
@@ -26,12 +22,8 @@ function App() {
 
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>
-                <Route path="/" element={<DashboardPage />} />
-                <Route path="/incomes" element={<IncomesPage />} />
-                <Route path="/expenses" element={<ExpensesPage />} />
-                <Route path="/goals" element={<GoalsPage />} />
+                <Route path="/" element={<GoalsPage />} />
                 <Route path="/goals/:id" element={<GoalDetailPage />} />
-                <Route path="/reports" element={<ReportsPage />} />
               </Route>
             </Route>
 

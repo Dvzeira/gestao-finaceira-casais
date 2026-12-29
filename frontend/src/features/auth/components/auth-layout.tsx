@@ -28,8 +28,8 @@ export function AuthLayout({ title, description, children, footer }: AuthLayoutP
             Organização e planejamento financeiro para o casal.
           </h2>
           <p className="mt-3 text-primary-foreground/80">
-            Acompanhe receitas, despesas, patrimônio e metas em conjunto, com clareza sobre a
-            contribuição de cada um.
+            Acompanhe as metas em conjunto, com clareza sobre quanto falta e a contribuição de
+            cada um.
           </p>
         </div>
 

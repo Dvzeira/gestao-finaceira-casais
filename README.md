@@ -1,8 +1,7 @@
 # Gestão Financeira para Casais
 
-Sistema de gestão financeira para casais: controle de receitas, despesas, patrimônio e metas financeiras
-com divisão de contribuição por percentual, além de dashboard e relatórios para acompanhar a saúde
-financeira do casal.
+Metas financeiras para casais: soma de todas as metas, quanto já foi pago, quanto falta e quanto cada um
+precisa contribuir por mês, com divisão por percentual.
 
 ## Tecnologias
 
@@ -26,7 +25,6 @@ financeira do casal.
 - **React Hook Form** + **Zod** — formulários e validação.
 - **React Router** — roteamento client-side.
 - **Axios** — cliente HTTP.
-- **Recharts** — gráficos do dashboard e relatórios.
 
 ### Infraestrutura
 
@@ -42,7 +40,7 @@ em especial Single Responsibility e Dependency Inversion.
 
 ### Backend — NestJS
 
-Cada domínio (Auth, Couples, Incomes, Expenses, Goals, Reports, etc.) é um **Module** NestJS com as
+Cada domínio (Auth, Couples, Goals, Notifications) é um **Module** NestJS com as
 seguintes camadas, sempre na mesma ordem de dependência:
 
 ```
@@ -58,7 +56,7 @@ Controller → Service → Repository → Prisma (banco de dados)
 | **Repository** | Implementa a interface de persistência via Prisma. Apenas queries, sem lógica de negócio. |
 | **DTOs** | Toda entrada e saída usa DTOs explícitos com `class-validator`. Entidades Prisma nunca são retornadas "cruas". |
 
-Repositories são injetados nos Services via **token/interface** (ex: `EXPENSE_REPOSITORY`), permitindo
+Repositories são injetados nos Services via **token/interface** (ex: `GOAL_REPOSITORY`), permitindo
 substituição por mocks em testes sem alterar o Service.
 
 ### Frontend — React
@@ -69,11 +67,7 @@ A interface segue uma arquitetura orientada a **features**, com cada domínio is
 features/
 ├── auth/
 ├── couples/
-├── incomes/
-├── expenses/      ← ex: components/, hooks/, services/
-├── goals/
-├── dashboard/
-└── reports/
+└── goals/         ← ex: components/, hooks/, services/, lib/
 ```
 
 - **React Query** é a fonte de verdade para dados do servidor (queries + mutations com cache).

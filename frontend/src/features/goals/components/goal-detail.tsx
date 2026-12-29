@@ -41,7 +41,7 @@ export function GoalDetail({ goal }: GoalDetailProps) {
 
   async function handleDelete() {
     await remove.mutateAsync(goal.id);
-    navigate('/goals');
+    navigate('/');
   }
 
   const monthsLabel =
@@ -50,7 +50,7 @@ export function GoalDetail({ goal }: GoalDetailProps) {
   return (
     <div className="flex flex-col gap-6">
       <Link
-        to="/goals"
+        to="/"
         className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors animate-fade-up hover:text-foreground"
       >
         <ArrowLeft className="size-4" />
@@ -123,13 +123,13 @@ export function GoalDetail({ goal }: GoalDetailProps) {
       {/* Visão geral em números */}
       <div className="grid grid-cols-1 gap-4 animate-fade-up sm:grid-cols-3" style={{ animationDelay: '120ms' }}>
         <StatCard
-          label="Já investido"
+          label="Já pago"
           value={formatCurrency(goal.totalContributed)}
           icon={Wallet}
           variant="income"
         />
         <StatCard
-          label="Falta investir"
+          label="Falta pagar"
           value={formatCurrency(goal.remainingAmount)}
           icon={PiggyBank}
           variant="goal"

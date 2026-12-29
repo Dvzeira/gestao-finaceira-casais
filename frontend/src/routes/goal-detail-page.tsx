@@ -9,7 +9,7 @@ export function GoalDetailPage() {
   const { id } = useParams<{ id: string }>();
 
   if (!id) {
-    return <Navigate to="/goals" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return <GoalDetailContent id={id} />;
@@ -25,7 +25,7 @@ function GoalDetailContent({ id }: { id: string }) {
   if (isError || !goal) {
     return (
       <div className="flex flex-col gap-4">
-        <Link to="/goals" className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link to="/" className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" />
           Voltar para metas
         </Link>
